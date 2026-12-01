@@ -1,0 +1,12 @@
+* -text
+*.mq5 text eol=crlf
+*.set -text
+*.ini -text
+*.ex5 -text
+compilacao.log -text
+*.html -text
+*.csv -text
+*.py -text
+*.ps1 -text
+*.json -text
+*.md -text
