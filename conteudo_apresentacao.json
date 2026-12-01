@@ -1,0 +1,318 @@
+[
+  {
+    "title": "Robô RSI com algoritmo genético",
+    "body": [
+      "WIN$ no MetaTrader 5",
+      "Lucas Gontijo • André Carvalho Araújo",
+      "Kauan Eduardo da Silveira",
+      "Trabalho final · 1º de dezembro de 2026"
+    ],
+    "person": "Lucas",
+    "notes": "Nosso trabalho implementa um robô de day trade para o mini índice no MetaTrader 5. Mantivemos a ideia da proposta: regras de negociação fixas e um algoritmo genético que ajusta cinco parâmetros. Agora temos o código MQL5 compilado, os testes e uma comparação entre a configuração convencional, uma configuração otimizada uma vez e outra que reaprende periodicamente. O objetivo da comparação é verificar se a adaptação ajuda neste recorte histórico. Os resultados são de simulação.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Regras de entrada e saída",
+    "table": [
+      [
+        "Compra",
+        "Venda"
+      ],
+      [
+        "RSI cruza L para cima",
+        "RSI cruza U para baixo"
+      ],
+      [
+        "Preço acima da EMA50",
+        "Preço abaixo da EMA50"
+      ],
+      [
+        "Stop abaixo da entrada",
+        "Stop acima da entrada"
+      ]
+    ],
+    "footer": "Sinal em barra fechada. EMA nos genéticos; padrão sem EMA. Stop = k × ATR14.",
+    "person": "Lucas",
+    "notes": "A tabela mostra os dois lados da estratégia. Na compra, o RSI cruza o limite inferior para cima e o fechamento precisa estar acima da média de 50 períodos. Na venda, ocorre o contrário: o RSI cruza o limite superior para baixo e o fechamento fica abaixo da média. O robô usa barras de cinco minutos já encerradas e envia a entrada no primeiro tick da barra seguinte. O ATR define o tamanho do stop. O alvo é um múltiplo desse stop. Cada entrada já inclui as duas proteções. Um detalhe importante: o filtro de média vale para os dois métodos genéticos. Na referência padrão ele foi desligado, porque com RSI de catorze períodos o cruzamento de trinta quase nunca acontece com o preço acima da média. Com o filtro, o padrão não fazia nenhuma operação.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Gestão de risco",
+    "table": [
+      [
+        "Controle",
+        "Configuração"
+      ],
+      [
+        "Risco planejado por operação",
+        "0,5% do patrimônio"
+      ],
+      [
+        "Limites diários",
+        "Perda de 1,5% e ganho de 3%"
+      ],
+      [
+        "Tamanho e frequência",
+        "Até 2 contratos e 5 entradas"
+      ],
+      [
+        "Entradas e zeragem",
+        "10h–16h30 e 16h55"
+      ]
+    ],
+    "footer": "Limites diários consideram resultado realizado e posição aberta.",
+    "person": "Lucas",
+    "notes": "O tamanho da posição depende do risco. Com capital de vinte mil reais, meio por cento representa cem reais de risco planejado por operação. O cálculo considera a distância do stop e custos estimados. Se nem um contrato couber nesse orçamento, o robô ignora a entrada. Além disso, há limite de dois contratos e cinco entradas por dia. Quando o resultado do dia atinge perda de um e meio por cento ou ganho de três por cento, o robô fecha a posição e bloqueia novas entradas. Às dezesseis e cinquenta e cinco, ele também zera. Gaps podem ultrapassar o limite planejado.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Cinco parâmetros ajustáveis",
+    "table": [
+      [
+        "Gene",
+        "Busca",
+        "Padrão"
+      ],
+      [
+        "n: período RSI",
+        "7 a 21",
+        "14"
+      ],
+      [
+        "L: limite inferior",
+        "20 a 40",
+        "30"
+      ],
+      [
+        "U: limite superior",
+        "60 a 80",
+        "70"
+      ],
+      [
+        "k: stop em ATR",
+        "1 a 3, passo 0,25",
+        "2"
+      ],
+      [
+        "m: alvo em stops",
+        "1 a 3, passo 0,25",
+        "2"
+      ]
+    ],
+    "footer": "535.815 combinações possíveis. Nos genéticos, EMA50 e ATR14 permanecem fixos.",
+    "person": "Lucas",
+    "notes": "Cada linha da tabela corresponde a um gene. O indivíduo completo reúne os cinco valores: período do RSI, limite inferior, limite superior, multiplicador do stop e multiplicador do alvo. Nos métodos genéticos, as regras de compra e venda não mudam. Todos os valores estão em conjuntos discretos, inclusive os multiplicadores, que avançam de zero vírgula vinte e cinco. O espaço tem quinhentas e trinta e cinco mil oitocentas e quinze combinações. Escolhemos o algoritmo genético para explorar esse espaço por simulação. Ele não garante a melhor combinação global. O André vai explicar como a busca funciona.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Busca genética",
+    "body": [
+      "60 indivíduos, até 40 gerações",
+      "Torneio, cruzamento e mutação",
+      "2 elites e sementes 11, 22 e 33",
+      "Fitness = retorno (%) − 2 × drawdown (%)"
+    ],
+    "footer": "Treino: pelo menos 30 operações e drawdown de até 10%.",
+    "person": "André",
+    "notes": "Começamos com sessenta combinações. Avaliamos cada uma em uma simulação e damos preferência às de maior fitness. A fitness é o retorno percentual menos duas vezes o drawdown percentual, então ela considera ganho e queda do patrimônio. Um torneio seleciona os pais, o cruzamento mistura genes e a mutação sorteia novos valores. Preservamos os dois melhores indivíduos de cada geração. Rodamos três sementes fixas para reproduzir o resultado. A busca para após quarenta gerações ou dez sem melhora. Uma fitness pode ser negativa e ainda ser a melhor entre as candidatas elegíveis.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Aprendizado em janelas móveis",
+    "table": [
+      [
+        "Treinamento",
+        "Validação",
+        "Execução"
+      ],
+      [
+        "60 pregões",
+        "20 pregões",
+        "5 pregões"
+      ],
+      [
+        "Busca dos parâmetros",
+        "Escolha da candidata",
+        "Parâmetros congelados"
+      ]
+    ],
+    "footer": "A janela avança 5 pregões. Cada seleção usa somente o passado.",
+    "person": "André",
+    "notes": "A tabela separa as três etapas. Primeiro, usamos sessenta pregões para a busca genética. Depois, vinte pregões diferentes para escolher entre as melhores candidatas. A validação exige lucro positivo, pelo menos dez operações e drawdown de até cinco por cento. A configuração escolhida fica congelada nos próximos cinco pregões de execução. Depois, avançamos as janelas. Se nenhuma candidata passar, o robô fica zerado. No teste realizado, houve oito ciclos e todos tiveram candidata elegível. O estático usa a mesma escolha inicial do adaptativo, mas mantém esses parâmetros até o final.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Protocolo do experimento",
+    "table": [
+      [
+        "Item",
+        "Escolha"
+      ],
+      [
+        "Fonte e ativo",
+        "XP Demo, série WIN$"
+      ],
+      [
+        "Período",
+        "03/08 a 28/09/2026, 40 pregões"
+      ],
+      [
+        "Capital e gráfico",
+        "R$ 20.000, M5"
+      ],
+      [
+        "Modelo principal",
+        "Todos os ticks gerados"
+      ],
+      [
+        "Comparação",
+        "Padrão sem EMA, estático e adaptativo"
+      ]
+    ],
+    "footer": "Ticks reais da série apresentaram ausências e inconsistências.",
+    "person": "André",
+    "notes": "Os três métodos usam o mesmo período, capital e regras de risco. O recorte vai de três de agosto a vinte e oito de setembro e contém quarenta pregões. Usamos a série WIN da conta demo da XP. Tentamos o modo de ticks reais, mas o próprio MetaTrader registrou ausência e descarte de ticks. A auditoria também encontrou execuções incompatíveis nessa série ajustada. Por isso, a comparação principal utiliza todos os ticks gerados. É uma limitação importante: o teste não reconstrói a execução real na bolsa. O período também foi inspecionado durante o desenvolvimento, então não é uma amostra cega.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Resultados do Strategy Tester",
+    "table": [
+      [
+        "Método",
+        "Resultado R$",
+        "PF",
+        "DD %",
+        "Trades",
+        "Acerto %"
+      ],
+      [
+        "Padrão sem EMA",
+        "-364,60",
+        "0,54",
+        "2,07",
+        "20",
+        "35,00"
+      ],
+      [
+        "Genético estático",
+        "-505,00",
+        "0,73",
+        "5,33",
+        "44",
+        "36,36"
+      ],
+      [
+        "Genético adaptativo",
+        "684,00",
+        "1,56",
+        "2,04",
+        "36",
+        "50,00"
+      ]
+    ],
+    "footer": "Nativo: custos registrados = R$ 0. Drawdown intradiário do MT5.",
+    "person": "André",
+    "notes": "Nesta tabela estão os números do testador, antes do nosso ajuste adicional de custos. O padrão sem EMA fez vinte operações e perdeu trezentos e sessenta e quatro reais e sessenta centavos. Ele teve ainda setenta e três sinais bloqueados: com stop de dois ATR, o risco de um único contrato passava do orçamento de meio por cento. É a interação entre risco e stop que já prevíamos na proposta. O padrão antigo com EMA continua como diagnóstico, com zero operações. O estático fez quarenta e quatro operações e perdeu quinhentos e cinco reais. O adaptativo fez trinta e seis operações e ganhou seiscentos e oitenta e quatro reais, com cinquenta por cento de acerto e drawdown de aproximadamente dois vírgula zero quatro por cento. A vantagem não depende apenas de acertar mais: o tamanho dos ganhos e perdas também importa. Como o testador não registrou tarifas, o Kauan vai mostrar o ajuste de custos.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Resultado após custos hipotéticos",
+    "chart": true,
+    "footer": "Ajuste posterior: R$ 4 por contrato/operação + 1 tick de R$ 1 por lado.",
+    "person": "Kauan",
+    "notes": "O gráfico mostra o patrimônio ao final de cada pregão depois do ajuste. Descontamos quatro reais por contrato na operação completa e mais um real de derrapagem por contrato em cada lado. São hipóteses da proposta, não uma tarifa confirmada da XP. O adaptativo termina com vinte mil quatrocentos e oito reais, enquanto o estático termina com dezenove mil cento e quarenta e sete reais. O padrão sem EMA termina em R$ 19.515,40, após custos. Esse ajuste é posterior às operações: ele não recalcula o lote, os sinais nem as travas. Portanto, ele mede a sensibilidade desses negócios aos custos, sem reproduzir toda a execução com custos.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Robustez do resultado",
+    "table": [
+      [
+        "Cenário do adaptativo",
+        "Resultado R$"
+      ],
+      [
+        "R$ 4 e 1 tick por lado",
+        "408,00"
+      ],
+      [
+        "R$ 4 e 2 ticks por lado",
+        "316,00"
+      ],
+      [
+        "R$ 4 e 3 ticks por lado",
+        "224,00"
+      ],
+      [
+        "R$ 8 e 1 tick por lado",
+        "224,00"
+      ]
+    ],
+    "footer": "Bootstrap, IC 95%: adaptativo − estático +6,31 p.p. [1,43; 11,85]; adaptativo − padrão +4,46 p.p. [−0,48; 10,54].",
+    "person": "Kauan",
+    "notes": "A tabela aumenta os custos sem alterar a lista de operações. O resultado do adaptativo continua positivo nos cenários mostrados, mas cai de quatrocentos e oito para duzentos e vinte e quatro reais. Também fizemos um bootstrap pareado em blocos de cinco pregões, com dez mil reamostragens. A diferença de retorno entre adaptativo e estático foi de seis vírgula trinta e um pontos percentuais, com intervalo inteiramente acima de zero. Contra o padrão sem EMA, a diferença foi de quatro vírgula quarenta e seis pontos, mas o intervalo vai de menos zero vírgula quarenta e oito a dez vírgula cinquenta e quatro: inclui zero, então essa vantagem não foi demonstrada estatisticamente. Toda a evidência é exploratória: há apenas quarenta pregões, o período foi inspecionado no desenvolvimento e a reamostragem não repete o treinamento.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Verificações funcionais",
+    "body": [
+      "Compilação: 0 erros e 0 avisos",
+      "Compras e vendas com SL e TP",
+      "Sem posições de um dia para outro",
+      "Travas testadas: 27 ganhos e 8 perdas"
+    ],
+    "footer": "Teste separado com limites de ±0,05%. Não integra a comparação econômica.",
+    "person": "Kauan",
+    "notes": "Além do desempenho, verificamos o funcionamento exigido pelo enunciado. O código compilou sem erros e sem avisos. As operações auditadas têm stop e alvo do lado correto, respeitam os horários e não atravessam para outro pregão. Para testar as duas travas diárias, usamos um cenário separado com limites pequenos, de zero vírgula zero cinco por cento. Assim, observamos vinte e sete dias travados com ganho e oito com perda, sem nova entrada nesses dias. Esse teste serve para verificar o código e não deve ser apresentado como resultado econômico da estratégia principal.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Teste longo: janeiro a novembro",
+    "template": 7,
+    "table": [
+      [
+        "Método",
+        "Após custos R$",
+        "Retorno %",
+        "PF",
+        "DD %",
+        "Trades"
+      ],
+      [
+        "Padrão sem EMA",
+        "-1.616,40",
+        "-8,08",
+        "0,54",
+        "9,55",
+        "82"
+      ],
+      [
+        "Estático",
+        "0,00",
+        "0,00",
+        "—",
+        "0,00",
+        "0"
+      ],
+      [
+        "Adaptativo",
+        "-1.172,60",
+        "-5,86",
+        "0,72",
+        "7,22",
+        "80"
+      ]
+    ],
+    "footer": "226 pregões, mesmas regras e custos. Estático sem candidata elegível: zerado. Adaptativo parado em 24 de 46 ciclos.",
+    "person": "Kauan",
+    "notes": "Depois do teste principal, repetimos o mesmo experimento num período bem maior: de dois de janeiro a vinte e sete de novembro de 2026, duzentos e vinte e seis pregões. Nada mudou no robô: mesmas regras, mesmos parâmetros do algoritmo genético e os mesmos custos hipotéticos. A tabela já está com os custos descontados. O padrão sem EMA perdeu R$ 1.616,40, cerca de 8,1 por cento. O adaptativo perdeu R$ 1.172,60, cerca de 5,9 por cento. O estático não fez nenhuma operação: na otimização inicial, nenhuma combinação passou pelos filtros de treino e validação, que usaram dados de setembro a dezembro de 2025, e, por regra, ele fica zerado. O adaptativo também ficou sem candidata elegível em 24 dos 46 ciclos e, nesses blocos, ficou fora do mercado. Contra o padrão, o adaptativo ficou 2,2 pontos percentuais à frente, mas o intervalo de confiança vai de -8,7 a 13,8: inclui zero, então não há diferença demonstrada.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Teste longo: de onde veio o resultado",
+    "template": 8,
+    "chart": "ano",
+    "footer": "Adaptativo após custos: jan–jul −R$ 1.327,60 • ago–set +R$ 458,20 • out–nov −R$ 303,20",
+    "person": "Kauan",
+    "notes": "O gráfico mostra o patrimônio ajustado ao longo do ano. A linha do estático fica reta em vinte mil reais, porque ele não operou. O adaptativo perde no primeiro semestre e só se recupera em agosto e setembro, justamente o trecho do nosso teste principal. Separando por trecho, o adaptativo teve −R$ 1.327,60 de janeiro a julho, +R$ 458,20 em agosto e setembro e −R$ 303,20 em outubro e novembro. Também conferimos a reprodutibilidade: nos oito ciclos de agosto e setembro, o teste longo escolheu exatamente os mesmos parâmetros do teste principal. Ou seja, o resultado positivo não é erro de execução, mas depende do recorte escolhido.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  },
+  {
+    "title": "Conclusão",
+    "body": [
+      "40 pregões: adaptativo +R$ 408,00 após custos",
+      "2026 inteiro: nenhum método com lucro",
+      "Ganho concentrado no trecho já examinado",
+      "Vantagem do adaptativo não confirmada"
+    ],
+    "footer": "Limites: série ajustada, ticks gerados e custos pós-processados. Resultados de simulação.",
+    "person": "Kauan",
+    "notes": "No recorte principal de quarenta pregões, o reaprendizado foi favorável: o adaptativo terminou positivo após custos e superou o estático, com intervalo de confiança acima de zero. Mas o teste longo mostrou que esse resultado não se manteve. Em 2026 inteiro, nenhum método teve lucro: o padrão e o adaptativo perderam, e o estático nem chegou a operar. O ganho do adaptativo ficou concentrado em agosto e setembro, o trecho que examinamos durante o desenvolvimento. Por isso, não podemos afirmar que a adaptação traz vantagem fora da amostra. O que o trabalho entrega é o processo completo: um robô funcional com gestão de risco, um algoritmo genético causal e reprodutível, e uma avaliação que expõe o risco de ajustar a estratégia ao período. Os próximos passos seriam revisar a regra de entrada, testar contratos com vencimento e usar custos e execuções reais. Entregamos o código, a apresentação, os relatórios do Strategy Tester e o relatório técnico.\nFontes: relatórios HTML do Strategy Tester e arquivos exportados pelo EA. Método: proposta do grupo e documentação MetaQuotes."
+  }
+]

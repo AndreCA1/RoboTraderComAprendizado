@@ -68,6 +68,23 @@ As duas comparações contra o novo padrão incluem zero. O resultado não demon
 | R$ 4 | 3 | −564,60 | −1.085,00 | 224,00 |
 | R$ 8 | 1 | −564,60 | −1.085,00 | 224,00 |
 
+## Teste de período longo
+
+Mesmo robô, inputs e custos, de 02/01 a 27/11/2026 (226 pregões; `ToDate=2026.11.28` exclusivo). Presets `configuracoes/*_ano`; análise em `analisar_resultados_ano.py`.
+
+| Método | Após custos R$ | Retorno % | DD diário % | Trades |
+|---|---:|---:|---:|---:|
+| Padrão sem EMA | −1.616,40 | −8,08 | 9,55 | 82 |
+| Estático | 0,00 | 0,00 | 0,00 | 0 |
+| Adaptativo | −1.172,60 | −5,86 | 7,22 | 80 |
+
+- O estático não operou: nenhuma combinação passou pela seleção inicial (treino set–nov/2025, validação dez/2025).
+- O adaptativo teve 46 ciclos, 22 elegíveis. Resultado ajustado por trecho: jan–jul −R$ 1.327,60; 03/08–28/09 +R$ 458,20; out–nov −R$ 303,20.
+- Nos 8 ciclos de agosto e setembro, os parâmetros escolhidos são idênticos aos do teste principal.
+- Bootstrap adaptativo − padrão: +2,22 p.p., IC 95% [−8,73; 13,84].
+
+A vantagem do adaptativo no recorte de 40 pregões não se confirmou no período longo.
+
 ## Arquivos e reprodução
 
 - `.mq5`: fonte v1.10 original do repositório; `.ex5`: recompilado; `compilacao.log`: saída do compilador.
@@ -76,7 +93,9 @@ As duas comparações contra o novo padrão incluem zero. O resultado não demon
 - `resultados/analise.json`, `tabela_comparativa.csv`, `sensibilidade_custos.csv`: análise consolidada e valores sem arredondamento.
 - `resultados/regressao_v110.json`: conferência contra os resultados esperados da v1.00.
 - `sha256.json`: manifesto de integridade dos arquivos desta entrega; `resultados/sha256.json`: CSVs e HTMLs.
-- `gerar_documentos.py`: gerador atualizado para os novos resultados; gera relatório DOCX, roteiro DOCX e conteúdo JSON dos slides. Não gera PPTX. Os documentos/apresentação antigos na pasta local do trabalho não foram substituídos nesta tarefa e ainda precisam ser alinhados à v1.10 antes da entrega.
+- `gerar_documentos.py`: gera o relatório DOCX, o roteiro DOCX (`Roteiro_Lucas_Andre_Kauan.docx`) e o conteúdo JSON dos slides.
+- `atualizar_apresentacao.py`: aplica `conteudo_apresentacao.json` e as curvas ajustadas ao `Apresentacao_Trabalho_Final.pptx`, preservando o layout.
+- `Relatorio_Trabalho_Final.docx`, `Apresentacao_Trabalho_Final.pptx` e `Roteiro_Lucas_Andre_Kauan.docx`: documentos alinhados à v1.10.
 
 No MT5, encontre a pasta de dados pelo menu **Arquivo > Abrir Pasta de Dados**, feche o terminal e execute no PowerShell:
 
@@ -89,7 +108,9 @@ O script compila na pasta `MQL5/Experts/TrabalhoFinal`, instala os presets, exec
 ```powershell
 python -m pip install -r requirements.txt
 python analisar_resultados.py
+python analisar_resultados_ano.py
 python gerar_documentos.py
+python atualizar_apresentacao.py
 ```
 
 Python serve à análise e geração dos documentos; o EA não depende dele. Após gerar novos documentos, execute novamente o analisador para atualizar o manifesto completo. Os relatórios HTML usam os PNGs da mesma pasta. Não há credenciais, números de conta ou logs de autenticação neste pacote.

@@ -1,0 +1,13 @@
+metodo,custo_roundtrip,ticks_por_lado,lucro_ajustado
+padrao_ano,4,1,-1616.4000000000003
+padrao_ano,4,2,-1784.4000000000003
+padrao_ano,4,3,-1952.4
+padrao_ano,8,1,-1952.4
+estatico_ano,4,1,0.0
+estatico_ano,4,2,0.0
+estatico_ano,4,3,0.0
+estatico_ano,8,1,0.0
+adaptativo_ano,4,1,-1172.6000000000001
+adaptativo_ano,4,2,-1372.6000000000001
+adaptativo_ano,4,3,-1572.6000000000001
+adaptativo_ano,8,1,-1572.6000000000001
