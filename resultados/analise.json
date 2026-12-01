@@ -1,0 +1,370 @@
+{
+  "metodos": {
+    "padrao": {
+      "nome": "Padrão fixo",
+      "nativo": {
+        "modo": 0.0,
+        "lucro_tester": -364.6,
+        "fator_lucro": 0.5414989939637826,
+        "drawdown_pct": 2.066853534698589,
+        "trades": 20.0,
+        "acerto_pct": 35.0,
+        "compras": 15.0,
+        "vendas": 5.0,
+        "ciclos": 0.0,
+        "sinais_bloqueados": 73.0,
+        "erros_ordem": 0.0,
+        "fitness": -5.956707069397179
+      },
+      "ajustado": {
+        "lucro": -484.6,
+        "fator_lucro": 0.445664607641272,
+        "acerto_pct": 30.0,
+        "ganho_medio": 64.93333333333332,
+        "perda_media": -62.442857142857136,
+        "retorno_pct": -2.4229999999999974,
+        "drawdown_fechamento_pct": 2.422999999999993,
+        "dias": 40
+      },
+      "operacoes_nativas": {
+        "lucro": -364.6,
+        "fator_lucro": 0.5414989939637826,
+        "acerto_pct": 35.0,
+        "ganho_medio": 61.51428571428571,
+        "perda_media": -61.169230769230765
+      },
+      "papel": "comparacao_principal"
+    },
+    "estatico": {
+      "nome": "Genético estático",
+      "nativo": {
+        "modo": 1.0,
+        "lucro_tester": -505.00000000000017,
+        "fator_lucro": 0.7282316219997846,
+        "drawdown_pct": 5.328850270254428,
+        "trades": 44.0,
+        "acerto_pct": 36.36363636363637,
+        "compras": 1.0,
+        "vendas": 43.0,
+        "ciclos": 1.0,
+        "sinais_bloqueados": 6.0,
+        "erros_ordem": 0.0,
+        "fitness": -13.182700540508856
+      },
+      "ajustado": {
+        "lucro": -853.0000000000001,
+        "fator_lucro": 0.5863640771991077,
+        "acerto_pct": 36.36363636363637,
+        "ganho_medio": 75.575,
+        "perda_media": -73.65,
+        "retorno_pct": -4.264999999999997,
+        "drawdown_fechamento_pct": 6.095324485811764,
+        "dias": 40
+      },
+      "operacoes_nativas": {
+        "lucro": -505.00000000000017,
+        "fator_lucro": 0.7282316219997848,
+        "acerto_pct": 36.36363636363637,
+        "ganho_medio": 84.575,
+        "perda_media": -66.36428571428571
+      },
+      "papel": "comparacao_principal"
+    },
+    "adaptativo": {
+      "nome": "Genético adaptativo",
+      "nativo": {
+        "modo": 2.0,
+        "lucro_tester": 684.0,
+        "fator_lucro": 1.5581850824220658,
+        "drawdown_pct": 2.043985234086596,
+        "trades": 36.0,
+        "acerto_pct": 50.0,
+        "compras": 20.0,
+        "vendas": 16.0,
+        "ciclos": 8.0,
+        "sinais_bloqueados": 6.0,
+        "erros_ordem": 0.0,
+        "fitness": -0.6679704681731922
+      },
+      "ajustado": {
+        "lucro": 408.0,
+        "fator_lucro": 1.2966409771702776,
+        "acerto_pct": 50.0,
+        "ganho_medio": 99.07777777777777,
+        "perda_media": -76.41111111111111,
+        "retorno_pct": 2.0399999999999974,
+        "drawdown_fechamento_pct": 1.5890351653974062,
+        "dias": 40
+      },
+      "operacoes_nativas": {
+        "lucro": 684.0,
+        "fator_lucro": 1.558185082422066,
+        "acerto_pct": 50.0,
+        "ganho_medio": 106.07777777777777,
+        "perda_media": -68.07777777777778
+      },
+      "papel": "comparacao_principal"
+    },
+    "padrao_ema": {
+      "nome": "Padrão com EMA (diagnóstico)",
+      "nativo": {
+        "modo": 0.0,
+        "lucro_tester": 0.0,
+        "fator_lucro": 0.0,
+        "drawdown_pct": 0.0,
+        "trades": 0.0,
+        "acerto_pct": 0.0,
+        "compras": 0.0,
+        "vendas": 0.0,
+        "ciclos": 0.0,
+        "sinais_bloqueados": 0.0,
+        "erros_ordem": 0.0,
+        "fitness": 0.0
+      },
+      "ajustado": {
+        "lucro": 0.0,
+        "fator_lucro": null,
+        "acerto_pct": null,
+        "ganho_medio": null,
+        "perda_media": null,
+        "retorno_pct": 0.0,
+        "drawdown_fechamento_pct": 0.0,
+        "dias": 40
+      },
+      "operacoes_nativas": {
+        "lucro": 0.0,
+        "fator_lucro": null,
+        "acerto_pct": null,
+        "ganho_medio": null,
+        "perda_media": null
+      },
+      "papel": "diagnostico"
+    },
+    "auditoria_travas": {
+      "nome": "Auditoria das travas",
+      "nativo": {
+        "modo": 0.0,
+        "lucro_tester": 438.39999999999975,
+        "fator_lucro": 2.926186291739894,
+        "drawdown_pct": 0.5098589063526459,
+        "trades": 35.0,
+        "acerto_pct": 77.14285714285714,
+        "compras": 17.0,
+        "vendas": 18.0,
+        "ciclos": 0.0,
+        "sinais_bloqueados": 7.0,
+        "erros_ordem": 0.0,
+        "fitness": 1.1722821872947071
+      },
+      "ajustado": {
+        "lucro": 210.4,
+        "fator_lucro": 1.7315716272600834,
+        "acerto_pct": 77.14285714285715,
+        "ganho_medio": 18.444444444444443,
+        "perda_media": -35.95,
+        "retorno_pct": 1.0520000000000085,
+        "drawdown_fechamento_pct": 0.7342419248191498,
+        "dias": 40
+      },
+      "operacoes_nativas": {
+        "lucro": 438.4,
+        "fator_lucro": 2.9261862917398944,
+        "acerto_pct": 77.14285714285715,
+        "ganho_medio": 24.666666666666668,
+        "perda_media": -28.45
+      },
+      "papel": "diagnostico"
+    }
+  },
+  "auditoria": {
+    "padrao": {
+      "entradas_com_sl_tp": true,
+      "orientacao_sl_tp": true,
+      "sem_pernoite": true,
+      "max_entradas_por_dia": 3,
+      "max_lotes": 1.0,
+      "entradas_horario": true,
+      "dias_travados": 0,
+      "dias_travados_positivos": 0,
+      "dias_travados_negativos": 0,
+      "erros_ordem": 0,
+      "custos_nativos": 0.0
+    },
+    "estatico": {
+      "entradas_com_sl_tp": true,
+      "orientacao_sl_tp": true,
+      "sem_pernoite": true,
+      "max_entradas_por_dia": 4,
+      "max_lotes": 2.0,
+      "entradas_horario": true,
+      "dias_travados": 0,
+      "dias_travados_positivos": 0,
+      "dias_travados_negativos": 0,
+      "erros_ordem": 0,
+      "custos_nativos": 0.0
+    },
+    "adaptativo": {
+      "entradas_com_sl_tp": true,
+      "orientacao_sl_tp": true,
+      "sem_pernoite": true,
+      "max_entradas_por_dia": 4,
+      "max_lotes": 2.0,
+      "entradas_horario": true,
+      "dias_travados": 0,
+      "dias_travados_positivos": 0,
+      "dias_travados_negativos": 0,
+      "erros_ordem": 0,
+      "custos_nativos": 0.0
+    },
+    "padrao_ema": {
+      "entradas_com_sl_tp": true,
+      "orientacao_sl_tp": true,
+      "sem_pernoite": true,
+      "max_entradas_por_dia": 0,
+      "max_lotes": 0,
+      "entradas_horario": true,
+      "dias_travados": 0,
+      "dias_travados_positivos": 0,
+      "dias_travados_negativos": 0,
+      "erros_ordem": 0,
+      "custos_nativos": 0.0
+    },
+    "auditoria_travas": {
+      "entradas_com_sl_tp": true,
+      "orientacao_sl_tp": true,
+      "sem_pernoite": true,
+      "max_entradas_por_dia": 1,
+      "max_lotes": 2.0,
+      "entradas_horario": true,
+      "dias_travados": 35,
+      "dias_travados_positivos": 27,
+      "dias_travados_negativos": 8,
+      "erros_ordem": 0,
+      "custos_nativos": 0.0
+    },
+    "walk_forward": {
+      "ciclos": 8,
+      "todos_causais": true,
+      "elegiveis": 8,
+      "avaliacoes_treino": 32064
+    },
+    "dados": {
+      "barras": 24884,
+      "inicio": "2025-11-06 09:00:00",
+      "fim": "2026-09-28 18:20:00",
+      "duplicadas": 0,
+      "ordenadas": true,
+      "ohlc_invalido": 0,
+      "dias_teste": 40
+    }
+  },
+  "bootstrap": {
+    "replicas": 10000,
+    "semente": 44,
+    "bloco": 5,
+    "dias": 40,
+    "diferenca_pp": 6.3050000000000495,
+    "ic95_pp": [
+      1.4309675619824742,
+      11.854588543416183
+    ],
+    "comparacoes": {
+      "adaptativo_menos_estatico": {
+        "diferenca_pp": 6.3050000000000495,
+        "ic95_pp": [
+          1.4309675619824742,
+          11.854588543416183
+        ]
+      },
+      "adaptativo_menos_padrao": {
+        "diferenca_pp": 4.463000000000084,
+        "ic95_pp": [
+          -0.4790095963814164,
+          10.541187458489754
+        ]
+      },
+      "estatico_menos_padrao": {
+        "diferenca_pp": -1.8419999999999659,
+        "ic95_pp": [
+          -7.663012139308548,
+          5.540051861394223
+        ]
+      }
+    },
+    "interpretacao": "Exploratorio; custos pos-processados; nao reexecuta treinamento; recorte examinado no desenvolvimento. Padrao sem EMA muda tambem o filtro, nao isola o efeito da otimizacao."
+  },
+  "sensibilidade": [
+    {
+      "metodo": "padrao",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 1,
+      "lucro_ajustado": -484.5999999999999
+    },
+    {
+      "metodo": "padrao",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 2,
+      "lucro_ajustado": -524.5999999999999
+    },
+    {
+      "metodo": "padrao",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 3,
+      "lucro_ajustado": -564.5999999999999
+    },
+    {
+      "metodo": "padrao",
+      "custo_roundtrip": 8,
+      "ticks_por_lado": 1,
+      "lucro_ajustado": -564.5999999999999
+    },
+    {
+      "metodo": "estatico",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 1,
+      "lucro_ajustado": -853.0
+    },
+    {
+      "metodo": "estatico",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 2,
+      "lucro_ajustado": -969.0
+    },
+    {
+      "metodo": "estatico",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 3,
+      "lucro_ajustado": -1085.0
+    },
+    {
+      "metodo": "estatico",
+      "custo_roundtrip": 8,
+      "ticks_por_lado": 1,
+      "lucro_ajustado": -1085.0
+    },
+    {
+      "metodo": "adaptativo",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 1,
+      "lucro_ajustado": 408.0000000000001
+    },
+    {
+      "metodo": "adaptativo",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 2,
+      "lucro_ajustado": 316.0000000000001
+    },
+    {
+      "metodo": "adaptativo",
+      "custo_roundtrip": 4,
+      "ticks_por_lado": 3,
+      "lucro_ajustado": 224.0000000000001
+    },
+    {
+      "metodo": "adaptativo",
+      "custo_roundtrip": 8,
+      "ticks_por_lado": 1,
+      "lucro_ajustado": 224.0000000000001
+    }
+  ]
+}

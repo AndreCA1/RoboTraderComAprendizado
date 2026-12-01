@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-01",
+  "fonte_v110_sem_alteracoes": true,
+  "tolerancia_numerica": 1e-08,
+  "metodos": {
+    "estatico": {
+      "resumo_todas_metricas_confere": true,
+      "diferenca_maxima": 0.0,
+      "exportacoes": {
+        "negocios": "identico (todos os campos e linhas)",
+        "diario": "identico (todos os campos e linhas)",
+        "ciclos": "identico (todos os campos e linhas)",
+        "vizinhos": "identico (todos os campos e linhas)",
+        "barras": "identico (todos os campos e linhas)"
+      }
+    },
+    "adaptativo": {
+      "resumo_todas_metricas_confere": true,
+      "diferenca_maxima": 0.0,
+      "exportacoes": {
+        "negocios": "identico (todos os campos e linhas)",
+        "diario": "identico (todos os campos e linhas)",
+        "ciclos": "identico (todos os campos e linhas)",
+        "vizinhos": "identico (todos os campos e linhas)",
+        "barras": "identico (todos os campos e linhas)"
+      }
+    },
+    "auditoria_travas": {
+      "resumo_todas_metricas_confere": true,
+      "diferenca_maxima": 0.0,
+      "exportacoes": {
+        "negocios": "identico (todos os campos e linhas)",
+        "diario": "identico (todos os campos e linhas)",
+        "ciclos": "identico (todos os campos e linhas)",
+        "vizinhos": "identico (todos os campos e linhas)",
+        "barras": "identico (todos os campos e linhas)"
+      }
+    }
+  },
+  "compilacao": "0 errors, 0 warnings, 909 ms elapsed, cpu=X64 Regular",
+  "sha256_ex5": "3509ec167c3ec0bac12c2b89aff20c5aa29315a1592d2486f3e74651e621b549"
+}
