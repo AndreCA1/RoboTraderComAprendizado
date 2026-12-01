@@ -1,0 +1,13 @@
+metodo,custo_roundtrip,ticks_por_lado,lucro_ajustado
+padrao,4,1,-484.5999999999999
+padrao,4,2,-524.5999999999999
+padrao,4,3,-564.5999999999999
+padrao,8,1,-564.5999999999999
+estatico,4,1,-853.0
+estatico,4,2,-969.0
+estatico,4,3,-1085.0
+estatico,8,1,-1085.0
+adaptativo,4,1,408.0000000000001
+adaptativo,4,2,316.0000000000001
+adaptativo,4,3,224.0000000000001
+adaptativo,8,1,224.0000000000001
